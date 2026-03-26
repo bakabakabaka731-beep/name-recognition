@@ -10,7 +10,7 @@ const SUBMITTED_KEY = "name-recognition-submitted";
 
 export default function NameRecognition() {
   const [names, setNames] = useState([]);
-  const [view, setView] = useState("vote");
+  const [view, setView] = useState("submit");
   const [currentName, setCurrentName] = useState(null);
   const [submitInput, setSubmitInput] = useState("");
   const [lookupInput, setLookupInput] = useState("");
@@ -218,44 +218,16 @@ export default function NameRecognition() {
       <div style={styles.content}>
         {view === "vote" && (
           <div style={styles.voteSection}>
-            {currentName ? (
-              <div key={animKey} style={styles.nameCardWrap}>
-                <div style={styles.nameCard}>
-                  <span style={styles.nameLabel}>Do you recognize...</span>
-                  <span style={styles.nameDisplay}>{currentName.display}</span>
-                </div>
-                {!voted ? (
-                  <div style={styles.voteButtons}>
-                    <button
-                      style={{ ...styles.voteBtn, ...styles.voteBtnNo }}
-                      onClick={() => handleVote(false)}
-                    >
-                      Nope
-                    </button>
-                    <button
-                      style={{ ...styles.voteBtn, ...styles.voteBtnYes }}
-                      onClick={() => handleVote(true)}
-                    >
-                      Yes!
-                    </button>
-                  </div>
-                ) : (
-                  <p style={styles.nextHint}>Vote recorded! Loading next...</p>
-                )}
-              </div>
-            ) : (
-              <div style={styles.emptyState}>
-                <span style={styles.emptyIcon}>{names.length === 0 ? "🎭" : "🎉"}</span>
-                <p style={styles.emptyText}>
-                  {names.length === 0 ? "No names yet!" : "You've voted on everyone!"}
-                </p>
-                <p style={styles.emptySubtext}>
-                  {names.length === 0
-                    ? <>Switch to <strong>Submit</strong> to add yourself.</>
-                    : "Check back later as more people join."}
-                </p>
-              </div>
-            )}
+            <div style={styles.emptyState}>
+              <span style={styles.emptyIcon}>🗳️</span>
+              <p style={styles.emptyText}>Voting is not yet open</p>
+              <p style={styles.emptySubtext}>
+                Voting will be enabled once 100 users enter names.
+              </p>
+              <p style={{ fontSize: "13px", color: "#5a5560", marginTop: "12px" }}>
+                {names.length} / 100 names submitted
+              </p>
+            </div>
           </div>
         )}
 
@@ -328,7 +300,7 @@ export default function NameRecognition() {
         {view === "lookup" && (
           <div style={styles.lookupSection}>
             <p style={styles.sectionDesc}>
-              Look up your Recognition Score.
+              Look up anyone's Recognition Score.
             </p>
             <input
               style={{ ...styles.input, width: "100%", boxSizing: "border-box" }}
@@ -340,7 +312,7 @@ export default function NameRecognition() {
               }}
             />
             <div style={{ width: "100%" }}>
-              <label style={styles.fieldLabel}>Birthday</label>
+              <label style={styles.fieldLabel}>Their birthday (must match what they submitted)</label>
               <input
                 type="date"
                 style={{ ...styles.input, width: "100%", boxSizing: "border-box" }}
