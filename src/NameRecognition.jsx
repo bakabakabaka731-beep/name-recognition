@@ -300,7 +300,7 @@ export default function NameRecognition() {
         {view === "lookup" && (
           <div style={styles.lookupSection}>
             <p style={styles.sectionDesc}>
-              Look up anyone's Recognition Score.
+              Look up your Recognition Score.
             </p>
             <input
               style={{ ...styles.input, width: "100%", boxSizing: "border-box" }}
@@ -432,7 +432,7 @@ const styles = {
     fontWeight: 800,
     letterSpacing: "0.06em",
     margin: 0,
-    background: "linear-gradient(135deg, #f0c27f, #fc5c7d)",
+    background: "linear-gradient(135deg, #7ec8e3, #3b82f6)",
     WebkitBackgroundClip: "text",
     WebkitTextFillColor: "transparent",
     lineHeight: 1.1,
